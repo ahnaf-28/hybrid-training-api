@@ -1,8 +1,11 @@
 import sqlite3
 connection = sqlite3.connect("gym.db")
 cursor = connection.cursor()
-cursor.execute("SELECT * FROM workouts")
-rows = cursor.fetchall()
+def all_workouts():
 
-for row in rows:
+    cursor.execute("SELECT * FROM workouts ORDER BY date DESC")
+    rows = cursor.fetchall()
+    return rows
+
+for row in all_workouts():
     print(row)
