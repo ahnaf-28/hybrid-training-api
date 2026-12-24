@@ -10,5 +10,11 @@ cursor.execute("""
         bodyweight REAL
     )
 """)
-
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS exercises(
+                    id INTEGER PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    primary_muscle TEXT,
+                    uses_bodyweight INTEGER)
+""")
 print("table created")
